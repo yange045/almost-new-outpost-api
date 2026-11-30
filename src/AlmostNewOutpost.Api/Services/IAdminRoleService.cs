@@ -2,7 +2,7 @@
 
 namespace AlmostNewOutpost.Api.Services;
 
-public interface IRoleService
+public interface IAdminRoleService
 {
     Task<List<RoleDto>> GetAllAsync();
 }

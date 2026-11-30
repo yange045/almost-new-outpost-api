@@ -3,11 +3,11 @@ using AlmostNewOutpost.Api.Repositories;
 
 namespace AlmostNewOutpost.Api.Services;
 
-public class RoleService : IRoleService
+public class AdminRoleService : IAdminRoleService
 {
     private readonly IRoleAdminRepository _roles;
 
-    public RoleService(IRoleAdminRepository roles)
+    public AdminRoleService(IRoleAdminRepository roles)
     {
         _roles = roles;
     }

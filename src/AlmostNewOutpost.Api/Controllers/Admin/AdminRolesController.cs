@@ -11,8 +11,8 @@ namespace AlmostNewOutpost.Api.Controllers.Admin;
 public class AdminRolesController : ControllerBase
 {
     private readonly OutpostDbContext _db;
-    private readonly IRoleService _roleService;
-    public AdminRolesController(OutpostDbContext db, IRoleService roleService)
+    private readonly IAdminRoleService _roleService;
+    public AdminRolesController(OutpostDbContext db, IAdminRoleService roleService)
     {
         _db = db;
         _roleService = roleService;
