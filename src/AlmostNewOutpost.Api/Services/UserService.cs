@@ -4,7 +4,7 @@ using AlmostNewOutpost.Api.Repositories;
 
 namespace AlmostNewOutpost.Api.Services;
 
-public class UserService
+public class UserService : IUserService
 {
     private readonly IUserAdminRepository _users;
 
@@ -16,6 +16,11 @@ public class UserService
     public async Task<List<AdminUserDto>> GetAllAsync(bool includeArchived)
     {
         return await _users.GetAllAsync(includeArchived);
+    }
+
+    public async Task<AdminUserDto> GetByIdAsync(int userId)
+    {
+        return await GetByIdAsync(userId);
     }
 
     public async Task<UserOperationStatus> ArchiveAsync(int userId)

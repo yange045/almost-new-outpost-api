@@ -33,6 +33,11 @@ public class UserAdminRepository : IUserAdminRepository
         return users;
     }
 
+    public async Task<AdminUserDto> GetByIdAsync(int userId)
+    {
+        return await GetByIdAsync(userId);
+    }
+
     public async Task<User?> FindByIdAsync(int userId)
     {
         return await _db.Users.FindAsync(userId);
