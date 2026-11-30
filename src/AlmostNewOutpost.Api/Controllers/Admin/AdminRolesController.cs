@@ -1,5 +1,6 @@
 ﻿using AlmostNewOutpost.Api.Data;
 using AlmostNewOutpost.Api.Models.Responses;
+using AlmostNewOutpost.Api.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -10,19 +11,17 @@ namespace AlmostNewOutpost.Api.Controllers.Admin;
 public class AdminRolesController : ControllerBase
 {
     private readonly OutpostDbContext _db;
-    public AdminRolesController(OutpostDbContext db)
+    private readonly IRoleService _roleService;
+    public AdminRolesController(OutpostDbContext db, IRoleService roleService)
     {
         _db = db;
+        _roleService = roleService;
     }
 
     [HttpGet]
     public async Task<ActionResult<List<RoleDto>>> GetAll()
     {
-        List<RoleDto> roles = await _db.Roles
-            .OrderBy(role => role.RoleId)
-            .Select(role => new RoleDto { RoleId = role.RoleId, RoleName = role.RoleName })
-            .ToListAsync();
-
+        var roles = await _roleService.GetAllAsync();
         return Ok(roles);
     }
 }
