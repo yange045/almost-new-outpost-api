@@ -18,9 +18,9 @@ public class UserService : IUserService
         return await _users.GetAllAsync(includeArchived);
     }
 
-    public async Task<AdminUserDto> GetByIdAsync(int userId)
+    public async Task<AdminUserDto?> GetByIdAsync(int userId)
     {
-        return await GetByIdAsync(userId);
+        return await _users.GetByIdAsync(userId);
     }
 
     public async Task<UserOperationStatus> ArchiveAsync(int userId)

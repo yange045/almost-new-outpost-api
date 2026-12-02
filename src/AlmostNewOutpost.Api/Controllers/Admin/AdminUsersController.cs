@@ -34,10 +34,10 @@ public class AdminUsersController : ControllerBase
         return Ok(users);
     }
 
-    [HttpGet("{id:int}")]
-    public async Task<ActionResult<AdminUserDto>> GetById([FromRoute] int id)
+    [HttpGet("{userId:int}")]
+    public async Task<ActionResult<AdminUserDto>> GetByIdAsync([FromRoute] int userId)
     {
-        AdminUserDto? adminUser = await FindUserAsync(id);
+        AdminUserDto? adminUser = await _userService.GetByIdAsync(userId);
 
         if (adminUser == null)
         {
@@ -47,21 +47,21 @@ public class AdminUsersController : ControllerBase
         return Ok(adminUser);
     }
 
-    private async Task<AdminUserDto?> FindUserAsync(int id)
-    {
-        return await (
-            from user in _db.Users
-            join role in _db.Roles on user.RoleId equals role.RoleId
-            where user.UserId == id
-            select new AdminUserDto
-            {
-                Id = user.UserId,
-                Username = user.Username,
-                RoleId = role.RoleId,
-                Role = role.RoleName,
-                ArchivedAtUtc = user.ArchivedAtUtc,
-            }).FirstOrDefaultAsync();
-    }
+    //private async Task<AdminUserDto?> FindUserAsync(int id)
+    //{
+    //    return await (
+    //        from user in _db.Users
+    //        join role in _db.Roles on user.RoleId equals role.RoleId
+    //        where user.UserId == id
+    //        select new AdminUserDto
+    //        {
+    //            Id = user.UserId,
+    //            Username = user.Username,
+    //            RoleId = role.RoleId,
+    //            Role = role.RoleName,
+    //            ArchivedAtUtc = user.ArchivedAtUtc,
+    //        }).FirstOrDefaultAsync();
+    //}
 
     [HttpPost]
     public async Task<ActionResult<AdminUserDto>> Create(CreateUserRequest request)
@@ -93,8 +93,8 @@ public class AdminUsersController : ControllerBase
             return Problem(title: "That username is already taken.", statusCode: StatusCodes.Status409Conflict);
         }
 
-        AdminUserDto? created = await FindUserAsync(user.UserId);
-        return CreatedAtAction(nameof(GetById), new { id = user.UserId }, created);
+        AdminUserDto? created = await _userService.GetByIdAsync(user.UserId);
+        return CreatedAtAction(nameof(GetByIdAsync), new { id = user.UserId }, created);
     }
 
     [HttpPut("{id:int}")]
@@ -133,7 +133,7 @@ public class AdminUsersController : ControllerBase
             return Problem(title: "That username is already taken.", statusCode: StatusCodes.Status409Conflict);
         }
 
-        return Ok(await FindUserAsync(id));
+        return Ok(await _userService.GetByIdAsync(id));
     }
 
     [HttpPost("{id:int}/archive")]

@@ -33,9 +33,20 @@ public class UserAdminRepository : IUserAdminRepository
         return users;
     }
 
-    public async Task<AdminUserDto> GetByIdAsync(int userId)
+    public async Task<AdminUserDto?> GetByIdAsync(int userId)
     {
-        return await GetByIdAsync(userId);
+        return await (
+            from user in _db.Users
+            join role in _db.Roles on user.RoleId equals role.RoleId
+            where user.UserId == userId
+            select new AdminUserDto
+            {
+                Id = user.UserId,
+                Username = user.Username,
+                RoleId = role.RoleId,
+                Role = role.RoleName,
+                ArchivedAtUtc = user.ArchivedAtUtc,
+            }).FirstOrDefaultAsync();
     }
 
     public async Task<User?> FindByIdAsync(int userId)
