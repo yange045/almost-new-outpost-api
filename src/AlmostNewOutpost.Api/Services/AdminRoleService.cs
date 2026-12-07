@@ -16,4 +16,9 @@ public class AdminRoleService : IAdminRoleService
     {
         return await _roles.GetAllAsync();
     }
+
+    public async Task<RoleDto?> FindRoleByIdAsync(int roleId)
+    {
+        return await _roles.GetRoleByIdAsync(roleId);
+    }
 }

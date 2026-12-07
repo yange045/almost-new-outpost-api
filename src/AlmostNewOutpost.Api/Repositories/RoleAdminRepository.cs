@@ -22,4 +22,23 @@ public class RoleAdminRepository : IRoleAdminRepository
             .ToListAsync();
         return roles;
     }
+
+    //public async Task<RoleDto?> GetRoleByIdAsync(int roleId)
+    //{
+    //    RoleDto? role = await _db.Roles
+    //        .Select(role => new RoleDto { RoleId = role.RoleId, RoleName = role.RoleName })
+    //        .FirstOrDefaultAsync();
+    //    return role;
+    //}
+
+    public async Task<RoleDto?> GetRoleByIdAsync(int roleId)
+    {
+        RoleDto? adminRole = await (
+            from role in _db.Roles
+            where role.RoleId == roleId
+            select new RoleDto { RoleId = role.RoleId, RoleName = role.RoleName }
+            ).FirstOrDefaultAsync();
+
+        return adminRole;
+    }
 }

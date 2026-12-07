@@ -1,4 +1,5 @@
 ﻿using AlmostNewOutpost.Api.Data;
+using AlmostNewOutpost.Api.Models.Entities;
 using AlmostNewOutpost.Api.Models.Responses;
 using AlmostNewOutpost.Api.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -23,5 +24,18 @@ public class AdminRolesController : ControllerBase
     {
         var roles = await _roleService.GetAllAsync();
         return Ok(roles);
+    }
+
+    [HttpGet("{id:int}")]
+    public async Task<ActionResult<RoleDto>> GetByRoleIdAsync([FromRoute] int id)
+    {
+        RoleDto? role = await _roleService.FindRoleByIdAsync(id);
+
+        if (role == null)
+        {
+            return Problem(title: "Role not found.", statusCode: StatusCodes.Status404NotFound);
+        }
+
+        return Ok(role);
     }
 }
