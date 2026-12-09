@@ -6,4 +6,5 @@ public interface IAdminRoleService
 {
     Task<List<RoleDto>> GetAllAsync();
     Task<RoleDto?> FindRoleByIdAsync(int roleId);
+    Task<List<AdminUserDto>> GetRoleByIdAsync(int roleId);
 }

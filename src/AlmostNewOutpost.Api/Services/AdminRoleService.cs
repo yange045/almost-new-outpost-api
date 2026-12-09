@@ -21,4 +21,9 @@ public class AdminRoleService : IAdminRoleService
     {
         return await _roles.GetRoleByIdAsync(roleId);
     }
+
+    public async Task<List<AdminUserDto>> GetRoleByIdAsync(int roleId)
+    {
+        return await _roles.GetRoleById(roleId);
+    }
 }

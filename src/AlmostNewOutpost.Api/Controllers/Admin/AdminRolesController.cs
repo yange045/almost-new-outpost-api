@@ -38,4 +38,34 @@ public class AdminRolesController : ControllerBase
 
         return Ok(role);
     }
+
+    //[HttpGet("{id:int}/users")]
+    //public async Task<ActionResult<RoleDto>> GetRoleByIdAsync([FromRoute] int roleId)
+    //{
+    //    RoleDto? role = await _roleService.GetRoleByIdAsync(roleId);
+    //}
+
+    [HttpGet("{id:int}/users")]
+    public async Task<ActionResult<List<AdminUserDto?>>> GetRoleByIdAsync([FromRoute] int id)
+    {
+        // Step 1 - Check if role exists. If role doesn't exist, return an error 404.
+
+        RoleDto? role = await _roleService.FindRoleByIdAsync(id);
+
+        if (role == null)
+        {
+            return Problem(title: "Role not found.", statusCode: StatusCodes.Status404NotFound);
+        }
+
+        // Step 2 - Get users by roleId.
+
+        List<AdminUserDto> users = await _roleService.GetRoleByIdAsync(id);
+
+        if (users == null)
+        {
+            return Problem(title: "Role not found.", statusCode: StatusCodes.Status404NotFound);
+        }
+
+        return Ok(users);
+    }
 }

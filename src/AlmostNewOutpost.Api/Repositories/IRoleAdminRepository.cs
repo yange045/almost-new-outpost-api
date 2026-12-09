@@ -7,4 +7,5 @@ public interface IRoleAdminRepository
 {
     Task<List<RoleDto>> GetAllAsync();
     Task<RoleDto?> GetRoleByIdAsync(int roleId);
+    Task<List<AdminUserDto>> GetRoleById(int roleId);
 }
