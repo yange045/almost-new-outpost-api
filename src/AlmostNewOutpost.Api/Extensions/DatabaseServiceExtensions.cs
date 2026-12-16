@@ -27,6 +27,7 @@ public static class DatabaseServiceExtensions
         services.AddScoped<IPurchaseRepository, PurchaseRepository>();
         services.AddScoped<IUserAdminRepository, UserAdminRepository>();
         services.AddScoped<IRoleAdminRepository, RoleAdminRepository>();
+        services.AddScoped<ILookupProductRepository, LookupProductRepository>();
 
         return services;
     }
