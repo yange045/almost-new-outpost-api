@@ -160,6 +160,9 @@ public class AdminUsersController : ControllerBase
     [HttpPost("{id:int}/restore")]
     public async Task<IActionResult> Restore(int id)
     {
+        int a = 5;
+        int b = 10;
+        int sum;
         UserOperationStatus status = await _userService.RestoreAsync(id);
 
         switch (status)
@@ -175,6 +178,7 @@ public class AdminUsersController : ControllerBase
             default:
                 return Problem(title: "Something went wrong.",
                     statusCode: StatusCodes.Status500InternalServerError);
+
         }
     }
 }
